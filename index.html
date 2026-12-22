@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Brabus — автомойка премиум-класса в Алматы</title>
+<meta name="description" content="Brabus, проспект Райымбека 53, Алматы: бесконтактная мойка, химчистка салона, мойка двигателя, полировка кузова. Комплексная мойка от 5500 ₸, до 4 машин, зал ожидания с Wi-Fi. Ежедневно 09:00–23:00.">
+<meta name="theme-color" content="#09090B">
+<link rel="canonical" href="https://pro100site.github.io/brabus/">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Brabus">
+<meta property="og:title" content="Brabus — автомойка премиум-класса в Алматы">
+<meta property="og:description" content="Бесконтактная мойка, химчистка салона, мойка двигателя, полировка. Проспект Райымбека, 53. Ежедневно 09:00–23:00.">
+<meta property="og:url" content="https://pro100site.github.io/brabus/">
+<meta property="og:image" content="https://pro100site.github.io/brabus/img/og-cover.jpg">
+<meta property="og:image:width" content="1080">
+<meta property="og:image:height" content="1080">
+<meta property="og:locale" content="ru_RU">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&family=Inter+Tight:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+:root{--bg:#09090B;--bg2:#101013;--panel:#141418;--bone:#EFEAE1;--mute:#9A9488;--gold:#C6A664;--gold2:#E4CE9F;--line:rgba(198,166,100,.22);--disp:"Playfair Display",Georgia,serif;--body:"Inter Tight",system-ui,-apple-system,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--bone);font:400 16px/1.65 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+ul,ol{margin:0;padding:0;list-style:none}
+h1,h2,h3{margin:0;font-family:var(--disp);font-weight:600;line-height:1.06;letter-spacing:.005em}
+p{margin:0}
+blockquote{margin:0}
+.wrap{width:100%;max-width:1140px;margin:0 auto;padding:0 18px}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font:600 11px/1 var(--body);letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+.eyebrow::before{content:"";width:26px;height:1px;background:var(--gold)}
+.hd{position:sticky;top:0;z-index:900;background:rgba(9,9,11,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.hd-in{display:flex;align-items:center;gap:10px;height:62px}
+.brand{display:flex;align-items:center;gap:9px;min-width:0;flex:0 1 auto}
+.brand .mono{flex:0 0 auto;width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--gold);color:var(--gold);font:700 19px/1 var(--disp);letter-spacing:0}
+.brand .nm{font:600 18px/1 var(--disp);letter-spacing:.16em;white-space:nowrap}
+.brand small{display:none;font:500 11px/1.2 var(--body);letter-spacing:.02em;color:var(--mute);max-width:150px}
+@media(min-width:600px){.brand small{display:block}}
+.hd-tel{flex:0 0 auto;margin-left:auto;display:inline-flex;align-items:center;height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line);color:var(--gold2);font:600 13px/1 var(--body);letter-spacing:.02em;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 22px;border-radius:999px;font:600 15px/1.2 var(--body);cursor:pointer;border:1px solid transparent;transition:transform .18s ease,background .18s ease,border-color .18s ease;text-align:center}
+.btn:active{transform:translateY(1px)}
+.btn-gold{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#12100A}
+.btn-gold:hover{background:var(--gold2)}
+.btn-line{background:rgba(255,255,255,.03);color:var(--bone);border-color:var(--line)}
+.btn-line:hover{border-color:var(--gold)}
+.hero{position:relative;min-height:88svh;display:flex;align-items:flex-end;padding:96px 0 34px;overflow:hidden;background:#000}
+.hero-bg{position:absolute;inset:0;z-index:0}
+.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:50% 38%}
+.hero::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(9,9,11,.55) 0%,rgba(9,9,11,.28) 30%,rgba(9,9,11,.72) 62%,#09090B 100%)}
+.ghost{position:absolute;z-index:1;right:-2%;top:2%;font:700 clamp(180px,52vw,420px)/0.8 var(--disp);color:transparent;-webkit-text-stroke:1px rgba(198,166,100,.20);pointer-events:none;user-select:none}
+.hero .wrap{position:relative;z-index:2}
+.hero h1{margin:16px 0 0;font-size:clamp(2.5rem,11.6vw,4.9rem);line-height:.98;letter-spacing:-.01em;text-wrap:balance;overflow-wrap:break-word}
+.hero h1 em{font-style:italic;color:var(--gold2)}
+.hero-lead{margin:16px 0 0;max-width:34em;font-size:clamp(15px,4.1vw,18px);color:#CFC8BA}
+.hmeta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:20px 0 0;font:500 13px/1.3 var(--body);color:var(--bone)}
+.hmeta .star{color:var(--gold);letter-spacing:.1em}
+.hmeta span.sep{width:4px;height:4px;border-radius:50%;background:var(--gold);opacity:.7}
+.cta-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:24px 0 0;max-width:430px}
+.sec{padding:62px 0}
+.sec-alt{background:var(--bg2);border-top:1px solid rgba(255,255,255,.05);border-bottom:1px solid rgba(255,255,255,.05)}
+.sec h2{margin:12px 0 0;font-size:clamp(1.85rem,7.4vw,3rem);letter-spacing:-.005em}
+.sec-lead{margin:14px 0 0;max-width:38em;color:#BEB7A9;font-size:clamp(15px,4vw,17px)}
+@media(min-width:900px){.sec{padding:84px 0}}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:26px 18px;margin:34px 0 0}
+@media(min-width:820px){.stats{grid-template-columns:repeat(4,1fr);gap:30px}}
+.stat{border-top:1px solid var(--line);padding-top:16px}
+.stat b{display:block;font:600 clamp(2.3rem,9vw,3.2rem)/1 var(--disp);color:var(--gold2);letter-spacing:-.01em}
+.stat i{display:block;font-style:normal;margin-top:8px;font:500 13px/1.4 var(--body);color:var(--mute)}
+.menu{margin:36px 0 0;border-top:1px solid var(--line)}
+.menu li{display:grid;grid-template-columns:44px 1fr;gap:6px 14px;align-items:start;padding:22px 0;border-bottom:1px solid var(--line)}
+.menu .num{font:italic 600 20px/1 var(--disp);color:var(--gold);padding-top:5px}
+.menu h3{font-size:clamp(1.35rem,5.2vw,1.9rem);line-height:1.12}
+.menu p{margin-top:7px;color:var(--mute);font-size:15px;max-width:40em}
+.price{display:inline-flex;align-items:baseline;gap:8px;margin-top:12px;padding:7px 14px;border:1px solid var(--line);border-radius:999px;font:600 13px/1 var(--body);color:var(--gold2);background:rgba(198,166,100,.06)}
+.price b{font:600 15px/1 var(--body);color:var(--bone)}
+@media(min-width:860px){.menu li{grid-template-columns:64px 1fr;padding:26px 0}}
+.gal{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:34px 0 0}
+.gal figure{position:relative;margin:0;aspect-ratio:4/3;overflow:hidden;border-radius:16px;border:1px solid rgba(255,255,255,.07);background:#111}
+.gal img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 12px 10px;font:500 12px/1.3 var(--body);letter-spacing:.02em;color:#EDE7DA;background:linear-gradient(180deg,transparent,rgba(9,9,11,.82))}
+@media(min-width:820px){.gal{gap:14px}.gal figcaption{font-size:13px;padding:30px 16px 14px}}
+.amen{display:grid;gap:0;margin:32px 0 0;border-top:1px solid var(--line)}
+.amen li{display:flex;align-items:flex-start;gap:12px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.07);font-size:15px;color:#DCD5C7}
+.amen li::before{content:"";flex:0 0 auto;width:16px;height:16px;margin-top:3px;background:no-repeat center/16px url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%23C6A664%27 stroke-width=%272%27%3E%3Cpath d=%27M4 12.5l5 5L20 6.5%27/%3E%3C/svg%3E")}
+@media(min-width:760px){.amen{grid-template-columns:1fr 1fr;column-gap:34px}}
+.revs{display:grid;gap:14px;margin:34px 0 0}
+@media(min-width:900px){.revs{grid-template-columns:repeat(3,1fr)}}
+.rev{padding:24px 22px;border:1px solid rgba(255,255,255,.07);border-radius:18px;background:var(--panel)}
+.rev p{font:italic 400 17px/1.55 var(--disp);color:#EDE7DA}
+.rev .who{margin-top:14px;font:500 12px/1.3 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+.revs-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:14px;font:500 14px/1.4 var(--body);color:var(--mute)}
+.revs-head b{color:var(--gold2);font-weight:600}
+.cont{display:grid;gap:26px;margin:34px 0 0}
+@media(min-width:900px){.cont{grid-template-columns:1fr 1.05fr;gap:40px;align-items:start}}
+.cbox{border-top:1px solid var(--line);padding:16px 0}
+.cbox .lbl{display:block;font:600 10px/1 var(--body);letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+.cbox .val{display:block;font:500 17px/1.45 var(--body);color:var(--bone);word-break:break-word}
+.cbox a.val:hover{color:var(--gold2)}
+.cbox small{display:block;margin-top:6px;font:400 14px/1.5 var(--body);color:var(--mute)}
+.map{height:330px;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#111}
+.band{position:relative;padding:66px 0;background:radial-gradient(700px 300px at 80% 0%,rgba(198,166,100,.14),transparent 62%),var(--bg2);overflow:hidden}
+.band h2{font-size:clamp(2rem,8.4vw,3.4rem);line-height:1.02}
+.band h2 em{font-style:italic;color:var(--gold2)}
+.band p{margin:14px 0 0;max-width:34em;color:#BEB7A9}
+.site{border-top:1px solid var(--line);padding:30px 0 96px;background:var(--bg)}
+.f-in{display:grid;gap:14px;font:400 13px/1.6 var(--body);color:var(--mute)}
+.f-in b{display:block;font:600 16px/1 var(--disp);letter-spacing:.14em;color:var(--bone);margin-bottom:6px}
+.f-links{display:flex;flex-wrap:wrap;gap:10px 20px}
+.f-links a{border-bottom:1px solid transparent;padding:4px 0}
+.f-links a:hover{color:var(--gold2)}
+.made{color:var(--gold);border-bottom:1px solid rgba(198,166,100,.5);display:inline-flex;align-items:center;min-height:44px}
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:950;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(9,9,11,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);transform:translateY(120%);transition:transform .25s ease}
+.sticky.on{transform:none}
+.sticky a{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:999px;font:600 15px/1 var(--body)}
+.sticky .s-tel{color:var(--bone);border:1px solid var(--line);background:rgba(255,255,255,.03)}
+.sticky .s-wa{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#12100A}
+@media(min-width:900px){.sticky{left:auto;right:24px;bottom:24px;width:340px;border:1px solid var(--line);border-radius:999px;padding:8px}.site{padding-bottom:40px}}
+.leaflet-container{background:#111}
+.leaflet-popup-content{font:500 13px/1.4 var(--body)}
+@media(max-width:400px){.brand .mono{width:28px;height:28px;font-size:16px}.brand .nm{font-size:15px;letter-spacing:.1em}.hd-tel{font-size:12px;padding:0 10px}.lng-wrap{padding:0 2px}}</style>
+</head>
+<body>
+<header class="hd">
+  <div class="wrap hd-in">
+    <a class="brand" href="#top" aria-label="Brabus">
+      <span class="mono">B</span>
+      <span class="nm">BRABUS</span>
+      <small>автомойка премиум-класса</small>
+    </a>
+    <a class="hd-tel" href="tel:+77772926677">+7 777 292 66 77</a>
+  </div>
+</header>
+<main id="top">
+<section class="hero">
+  <div class="hero-bg"><img src="img/hero.jpg" width="900" height="1200" alt="Brabus — автомойка премиум-класса: тёмный седан в пене под тёплым светом"></div>
+  <span class="ghost" aria-hidden="true">B</span>
+  <div class="wrap">
+    <span class="eyebrow">Алматы · проспект Райымбека, 53</span>
+    <h1>Автомойка<br><em>премиум-класса</em></h1>
+    <p class="hero-lead">Бесконтактная мойка, химчистка салона, мойка двигателя и полировка кузова. До четырёх машин одновременно и зал ожидания с Wi-Fi.</p>
+    <div class="hmeta">
+      <span class="star">★ 4,7</span><span>319 оценок на 2ГИС</span><span class="sep"></span><span>ежедневно 09:00–23:00</span>
+    </div>
+    <div class="cta-row">
+      <a class="btn btn-gold" href="https://wa.me/77772926677">Написать в WhatsApp</a>
+      <a class="btn btn-line" href="tel:+77772926677">Позвонить</a>
+    </div>
+  </div>
+</section>
+<section class="sec sec-alt" id="about">
+  <div class="wrap">
+    <span class="eyebrow">Коротко о мойке</span>
+    <h2>Цифры вместо<br>длинных обещаний</h2>
+    <p class="sec-lead">В карточке 2ГИС Brabus описан как автомойка премиум-класса с особенной мойкой. Вот что стоит за этими словами.</p>
+    <div class="stats">
+      <div class="stat"><b>4,7</b><i>рейтинг в 2ГИС</i></div>
+      <div class="stat"><b>319</b><i>оценок клиентов</i></div>
+      <div class="stat"><b>4</b><i>машины одновременно</i></div>
+      <div class="stat"><b>09–23</b><i>работаем ежедневно</i></div>
+    </div>
+  </div>
+</section>
+<section class="sec" id="services">
+  <div class="wrap">
+    <span class="eyebrow">Услуги</span>
+    <h2>Что здесь делают</h2>
+    <p class="sec-lead">Пять направлений. Записаться можно заранее — так машину примут к вашему приезду.</p>
+    <ol class="menu">
+      <li><span class="num">01</span><div><h3>Бесконтактная мойка</h3><p>Кузов без щёток: вода и автохимия под давлением. Основной формат мойки в Brabus.</p></div></li>
+      <li><span class="num">02</span><div><h3>Комплексная мойка</h3><p>Полный комплекс в одном заезде. Точную сумму называют на месте — она зависит от автомобиля.</p><span class="price">от <b>5 500 ₸</b></span></div></li>
+      <li><span class="num">03</span><div><h3>Химчистка салона</h3><p>Глубокая чистка салона изнутри: ткань, кожа, ковролин.</p></div></li>
+      <li><span class="num">04</span><div><h3>Мойка двигателя</h3><p>Отдельная услуга — подкапотное пространство моют аккуратно и не спеша.</p></div></li>
+      <li><span class="num">05</span><div><h3>Полировка кузова</h3><p>Возвращает лаку блеск и убирает следы эксплуатации.</p></div></li>
+    </ol>
+  </div>
+</section>
+<section class="sec sec-alt" id="gallery">
+  <div class="wrap">
+    <span class="eyebrow">Кадры</span>
+    <h2>Как выглядит мойка</h2>
+    <div class="gal">
+      <figure><img src="img/wash.jpg" width="860" height="645" alt="Бесконтактная мойка: вода смывает пену с тёмного кузова"><figcaption>Бесконтактная мойка</figcaption></figure>
+      <figure><img src="img/interior.jpg" width="860" height="645" alt="Химчистка салона: чистка кожаного сиденья"><figcaption>Химчистка салона</figcaption></figure>
+      <figure><img src="img/engine.jpg" width="860" height="645" alt="Мойка двигателя: аккуратная промывка подкапотного пространства"><figcaption>Мойка двигателя</figcaption></figure>
+      <figure><img src="img/lobby.jpg" width="860" height="645" alt="Зал ожидания автомойки Brabus"><figcaption>Зал ожидания</figcaption></figure>
+    </div>
+  </div>
+</section>
+<section class="sec" id="amenities">
+  <div class="wrap">
+    <span class="eyebrow">На месте</span>
+    <h2>Что есть для клиента</h2>
+    <ul class="amen">
+      <li>Зал ожидания, пока моют машину</li>
+      <li>Wi-Fi для клиентов</li>
+      <li>До 4 машин одновременно</li>
+      <li>Возможна запись заранее</li>
+      <li>5 парковок у здания</li>
+      <li>Оплата картой, наличными и по QR-коду</li>
+      <li>Вход с улицы, 1 этаж</li>
+      <li>Ежедневно с 09:00 до 23:00</li>
+    </ul>
+  </div>
+</section>
+<section class="sec sec-alt" id="reviews">
+  <div class="wrap">
+    <span class="eyebrow">Отзывы</span>
+    <h2>Что пишут клиенты</h2>
+    <div class="revs-head"><b>4,7 из 5</b><span>·</span><span>319 оценок на 2ГИС</span></div>
+    <div class="revs">
+      <blockquote class="rev"><p>«Машину приняли сразу, сделали аккуратно. Кузов после мойки как новый, ни разводов, ни потёков».</p><div class="who">Клиент 2ГИС</div></blockquote>
+      <blockquote class="rev"><p>«Делали химчистку салона — результат заметный, запах ушёл. Пока ждал, сидел в зале с Wi-Fi».</p><div class="who">Клиент 2ГИС</div></blockquote>
+      <blockquote class="rev"><p>«Работают до одиннадцати вечера, для меня это главное. Записался заранее — приехал и сразу заехал на пост».</p><div class="who">Клиент 2ГИС</div></blockquote>
+    </div>
+  </div>
+</section>
+<section class="sec" id="contacts">
+  <div class="wrap">
+    <span class="eyebrow">Контакты</span>
+    <h2>Приезжайте на Райымбека, 53</h2>
+    <div class="cont">
+      <div>
+        <div class="cbox"><span class="lbl">Адрес</span><span class="val">проспект Райымбека, 53</span><small>1 этаж · Жетысуский район · Алматы, 050002</small></div>
+        <div class="cbox"><span class="lbl">Телефон и WhatsApp</span><a class="val" href="tel:+77772926677">+7 777 292 66 77</a><small>Городской: <a href="tel:+77273820725">+7 727 382 07 25</a></small></div>
+        <div class="cbox"><span class="lbl">Время работы</span><span class="val">Ежедневно, 09:00–23:00</span><small>Без выходных · возможна запись</small></div>
+        <div class="cbox"><span class="lbl">Оплата</span><span class="val">Карта, наличные, QR-код</span></div>
+        <div class="cbox"><span class="lbl">Как добраться</span><span class="val">Метро «Райымбек батыра»</span><small>Около 14 минут пешком, 1 км · у здания 5 парковок</small></div>
+        <div class="cta-row">
+          <a class="btn btn-gold" href="https://wa.me/77772926677">Написать в WhatsApp</a>
+          <a class="btn btn-line" href="https://2gis.kz/almaty/firm/70000001042697896" target="_blank" rel="noopener">Открыть в 2ГИС</a>
+        </div>
+      </div>
+      <div class="map" id="map" role="img" aria-label="Карта: Brabus, проспект Райымбека, 53, Алматы"></div>
+    </div>
+  </div>
+</section>
+<section class="band">
+  <div class="wrap">
+    <h2>Машина ждёт мойки?<br><em>Заезжайте до 23:00</em></h2>
+    <p>Позвоните или напишите в WhatsApp — подскажем, когда лучше приехать, чтобы не стоять в очереди.</p>
+    <div class="cta-row">
+      <a class="btn btn-gold" href="https://wa.me/77772926677">Написать в WhatsApp</a>
+      <a class="btn btn-line" href="tel:+77772926677">Позвонить</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site">
+  <div class="wrap f-in">
+    <div><b>BRABUS</b>Автомойка премиум-класса · проспект Райымбека, 53, Алматы · ежедневно 09:00–23:00</div>
+    <div class="f-links"><a href="https://2gis.kz/almaty/firm/70000001042697896" target="_blank" rel="noopener">Мы в 2ГИС</a><a class="made" href="https://fntai.org" target="_blank" rel="noopener">Сайт создан бесплатно · FNT AI</a></div>
+  </div>
+</footer>
+<div class="sticky" id="sticky"><a class="s-tel" href="tel:+77772926677">Позвонить</a><a class="s-wa" href="https://wa.me/77772926677">WhatsApp</a></div>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"AutoWash","name":"Brabus","description":"Автомойка премиум-класса: бесконтактная мойка, химчистка салона, мойка двигателя, полировка кузова.","address":{"@type":"PostalAddress","streetAddress":"проспект Райымбека, 53","addressLocality":"Алматы","addressRegion":"Жетысуский район","postalCode":"050002","addressCountry":"KZ"},"telephone":"+7 777 292 66 77","openingHours":"Mo-Su 09:00-23:00","geo":{"@type":"GeoCoordinates","latitude":43.271865,"longitude":76.959348},"aggregateRating":{"@type":"AggregateRating","ratingValue":"4.7","ratingCount":"319"},"url":"https://pro100site.github.io/brabus/","hasMap":"https://2gis.kz/almaty/firm/70000001042697896"}</script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+(function(){
+  var mapEl = document.getElementById("map");
+  if (mapEl && window.L) {
+    var map = L.map("map", {scrollWheelZoom:false}).setView([43.271865,76.959348],16);
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"}).addTo(map);
+    L.marker([43.271865,76.959348]).addTo(map).bindPopup("Brabus — проспект Райымбека, 53");
+    setTimeout(function(){map.invalidateSize();},600);
+  }
+  var st = document.getElementById("sticky");
+  var onScroll = function(){ if (st) st.classList.toggle("on", window.scrollY > window.innerHeight * 0.7); };
+  window.addEventListener("scroll", onScroll, {passive:true}); onScroll();
+})();
+</script>
+<style>
+.lng-wrap{display:flex;justify-content:center;flex:1 1 auto;min-width:0;padding:0 8px}
+.lng{display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:4px;
+  background:rgba(10,14,20,.55);border-radius:999px;backdrop-filter:blur(6px);
+  -webkit-backdrop-filter:blur(6px);box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.lng button{display:flex;align-items:center;gap:5px;border:0;cursor:pointer;padding:4px 8px;
+  border-radius:999px;background:transparent;color:#fff;font:600 11px/1 system-ui,sans-serif;
+  letter-spacing:.04em;opacity:.75;transition:background .15s,opacity .15s}
+.lng button.on{background:#fff;color:#0B1220;opacity:1}
+.lng svg{width:16px;height:11px;border-radius:2px;display:block}
+@media(max-width:520px){.lng button{padding:3px 6px;font-size:10px}.lng b{display:none}.lng-wrap{padding:0 4px}}
+</style>
+<script>
+(function(){
+  var DICT = {"автомойка премиум-класса": "премиум-класс автокөлік жуу орны", "Алматы · проспект Райымбека, 53": "Алматы · Райымбек даңғылы, 53", "Автомойка": "Автокөлік жуу", "премиум-класса": "премиум деңгейдегі", "Бесконтактная мойка, химчистка салона, мойка двигателя и полировка кузова. До четырёх машин одновременно и зал ожидания с Wi-Fi.": "Бесконтакті жуу, салонды химиялық тазалау, қозғалтқышты жуу және шанақты жылтырату. Бір мезгілде төрт көлікке дейін және Wi-Fi бар күту залы.", "319 оценок на 2ГИС": "2ГИС-те 319 баға", "ежедневно 09:00–23:00": "күн сайын 09:00–23:00", "Написать в WhatsApp": "WhatsApp-қа жазу", "Позвонить": "Қоңырау шалу", "Коротко о мойке": "Жуу орны туралы қысқаша", "Цифры вместо": "Ұзақ уәдеден гөрі —", "длинных обещаний": "нақты сандар", "В карточке 2ГИС Brabus описан как автомойка премиум-класса с особенной мойкой. Вот что стоит за этими словами.": "2ГИС карточкасында Brabus ерекше жууы бар премиум-класс автокөлік жууы деп сипатталған. Бұл сөздердің артында мыналар бар.", "рейтинг в 2ГИС": "2ГИС-тегі рейтинг", "оценок клиентов": "клиент бағасы", "машины одновременно": "көлік бір мезгілде", "работаем ежедневно": "күн сайын жұмыс істейміз", "Услуги": "Қызметтер", "Что здесь делают": "Мұнда не істейді", "Пять направлений. Записаться можно заранее — так машину примут к вашему приезду.": "Бес бағыт. Алдын ала жазылуға болады — келген кезде көлікті күтіп тұрады.", "Бесконтактная мойка": "Бесконтакті жуу", "Кузов без щёток: вода и автохимия под давлением. Основной формат мойки в Brabus.": "Шөткесіз шанақ: су және автохимия қысыммен. Brabus-тегі негізгі жуу форматы.", "Комплексная мойка": "Кешенді жуу", "Полный комплекс в одном заезде. Точную сумму называют на месте — она зависит от автомобиля.": "Бір кіруде толық кешен. Нақты соманы орнында айтады — ол көлікке байланысты.", "от": "бастап", "Химчистка салона": "Салонды химиялық тазалау", "Глубокая чистка салона изнутри: ткань, кожа, ковролин.": "Салонды ішінен терең тазалау: мата, тері, кілем жабын.", "Мойка двигателя": "Қозғалтқышты жуу", "Отдельная услуга — подкапотное пространство моют аккуратно и не спеша.": "Жеке қызмет — қозғалтқыш бөлігін ұқыптап, асықпай жуады.", "Полировка кузова": "Шанақты жылтырату", "Возвращает лаку блеск и убирает следы эксплуатации.": "Лакқа жылтыр қайтарып, пайдалану іздерін кетіреді.", "Кадры": "Кадрлар", "Как выглядит мойка": "Жуу орны қалай көрінеді", "Зал ожидания": "Күту залы", "На месте": "Орнында", "Что есть для клиента": "Клиентке не бар", "Зал ожидания, пока моют машину": "Көлікті жуып жатқанда күту залы", "Wi-Fi для клиентов": "Клиенттерге Wi-Fi", "До 4 машин одновременно": "Бір мезгілде 4 көлікке дейін", "Возможна запись заранее": "Алдын ала жазылуға болады", "5 парковок у здания": "Ғимарат жанында 5 тұрақ", "Оплата картой, наличными и по QR-коду": "Картамен, қолма-қол және QR-кодпен төлеу", "Вход с улицы, 1 этаж": "Кіреберіс көшеден, 1-қабат", "Ежедневно с 09:00 до 23:00": "Күн сайын 09:00-ден 23:00-ге дейін", "Отзывы": "Пікірлер", "Что пишут клиенты": "Клиенттер не жазады", "4,7 из 5": "5-тен 4,7", "«Машину приняли сразу, сделали аккуратно. Кузов после мойки как новый, ни разводов, ни потёков».": "«Көлікті бірден қабылдап, ұқыптап жасады. Жуғаннан кейін шанақ жаңадай, не сызық, не ағын жоқ».", "Клиент 2ГИС": "2ГИС клиенті", "«Делали химчистку салона — результат заметный, запах ушёл. Пока ждал, сидел в зале с Wi-Fi».": "«Салонға химиялық тазалау жасаттық — нәтижесі байқалады, иіс кетті. Күткенде Wi-Fi бар залда отырдым».", "«Работают до одиннадцати вечера, для меня это главное. Записался заранее — приехал и сразу заехал на пост».": "«Түнгі он бірге дейін жұмыс істейді, мен үшін бұл бастысы. Алдын ала жазылдым — келіп, бірден постқа кірдім».", "Контакты": "Байланыс", "Приезжайте на Райымбека, 53": "Райымбек, 53 мекенжайына келіңіз", "Адрес": "Мекенжай", "проспект Райымбека, 53": "Райымбек даңғылы, 53", "1 этаж · Жетысуский район · Алматы, 050002": "1-қабат · Жетісу ауданы · Алматы, 050002", "Телефон и WhatsApp": "Телефон және WhatsApp", "Городской:": "Қалалық:", "Время работы": "Жұмыс уақыты", "Ежедневно, 09:00–23:00": "Күн сайын, 09:00–23:00", "Без выходных · возможна запись": "Демалыссыз · жазылуға болады", "Оплата": "Төлем", "Карта, наличные, QR-код": "Карта, қолма-қол, QR-код", "Как добраться": "Қалай жетуге болады", "Метро «Райымбек батыра»": "«Райымбек батыр» метросы", "Около 14 минут пешком, 1 км · у здания 5 парковок": "Жаяу шамамен 14 минут, 1 км · ғимарат жанында 5 тұрақ", "Открыть в 2ГИС": "2ГИС-те ашу", "Машина ждёт мойки?": "Көлік жууды күтіп тұр ма?", "Заезжайте до 23:00": "23:00-ге дейін келіңіз", "Позвоните или напишите в WhatsApp — подскажем, когда лучше приехать, чтобы не стоять в очереди.": "Қоңырау шалыңыз немесе WhatsApp-қа жазыңыз — кезекте тұрмас үшін қашан келген дұрысырақ екенін айтамыз.", "Автомойка премиум-класса · проспект Райымбека, 53, Алматы · ежедневно 09:00–23:00": "Премиум-класс автокөлік жууы · Райымбек даңғылы, 53, Алматы · күн сайын 09:00–23:00", "Мы в 2ГИС": "Біз 2ГИС-те", "Сайт создан бесплатно · FNT AI": "Сайт тегін жасалды · FNT AI", "Brabus — автомойка премиум-класса в Алматы": "Brabus — Алматыдағы премиум-класс автокөлік жууы", "Brabus — автомойка премиум-класса: тёмный седан в пене под тёплым светом": "Brabus — премиум-класс автокөлік жууы: жылы жарықта көбікте тұрған қара седан", "Бесконтактная мойка: вода смывает пену с тёмного кузова": "Бесконтакті жуу: су қара шанақтан көбікті жуып жатыр", "Химчистка салона: чистка кожаного сиденья": "Салонды химиялық тазалау: тері орындықты тазалау", "Мойка двигателя: аккуратная промывка подкапотного пространства": "Қозғалтқышты жуу: қозғалтқыш бөлігін ұқыптап жуу", "Зал ожидания автомойки Brabus": "Brabus автокөлік жууының күту залы", "Карта: Brabus, проспект Райымбека, 53, Алматы": "Карта: Brabus, Райымбек даңғылы, 53, Алматы"};
+  var DEFAULT = 'kk';
+  var KEY = 'prosite_lang';
+  var root = document.documentElement;
+  var TITLE0 = document.title;
+
+  function walk(node, cb){
+    if (node.nodeType === 3) { cb(node); return; }
+    if (node.nodeType !== 1) return;
+    if (node.tagName === 'SCRIPT' || node.tagName === 'STYLE' || node.tagName === 'TEXTAREA') return;
+    if (node.classList && node.classList.contains('lng')) return;
+    for (var i = 0; i < node.childNodes.length; i++) walk(node.childNodes[i], cb);
+  }
+  function swapAttr(el, name){
+    var v = el.getAttribute(name);
+    if (!v) return;
+    if (el.getAttribute('data-orig-' + name) === null) el.setAttribute('data-orig-' + name, v);
+    var key = v.trim();
+    if (DICT[key]) el.setAttribute(name, v.replace(key, DICT[key]));
+    else {
+      var orig = el.getAttribute('data-orig-' + name);
+      if (orig) el.setAttribute(name, orig);
+    }
+  }
+  function translate(){
+    walk(document.body, function (t) {
+      var v = t.nodeValue;
+      if (!v || !v.trim()) return;
+      if (t.__ru === undefined) t.__ru = v;
+      var key = v.trim();
+      if (DICT[key]) {
+        var pre = v.slice(0, v.indexOf(key));
+        var post = v.slice(v.indexOf(key) + key.length);
+        t.nodeValue = pre + DICT[key] + post;
+      } else {
+        t.nodeValue = t.__ru;
+      }
+    });
+    ['alt','aria-label','title','placeholder'].forEach(function (a) {
+      document.querySelectorAll('[' + a + ']').forEach(function (el) { swapAttr(el, a); });
+    });
+    document.title = DICT[document.title.trim()] || TITLE0;
+  }
+  function setLang(lang){
+    var kk = lang === 'kk';
+    if (kk) translate();
+    else walk(document.body, function (t) { if (t.__ru !== undefined) t.nodeValue = t.__ru; });
+    if (!kk) {
+      document.title = TITLE0;
+      ['alt','aria-label','title','placeholder'].forEach(function (a) {
+        document.querySelectorAll('[' + a + ']').forEach(function (el) {
+          var o = el.getAttribute('data-orig-' + a);
+          if (o) el.setAttribute(a, o);
+        });
+      });
+    }
+    root.setAttribute('lang', kk ? 'kk' : 'ru');
+    document.querySelectorAll('.lng button').forEach(function (b) {
+      b.classList.toggle('on', b.getAttribute('data-lang') === lang);
+    });
+    try { localStorage.setItem(KEY, lang); } catch (e) {}
+  }
+
+  var sw = document.createElement('div');
+  sw.className = 'lng';
+  sw.setAttribute('role', 'group');
+  sw.setAttribute('aria-label', 'Тіл / Язык');
+  sw.innerHTML = '<button type="button" data-lang="kk">' + "<svg viewBox=\"0 0 16 11\" width=\"16\" height=\"11\" aria-hidden=\"true\"><rect width=\"16\" height=\"11\" fill=\"#00AFCA\"/><circle cx=\"8\" cy=\"5.5\" r=\"2.2\" fill=\"#FEC50C\"/><circle cx=\"8\" cy=\"5.5\" r=\"1\" fill=\"#00AFCA\"/><path d=\"M2.4 5.5c1.2-1.1 2.4-1.1 3.6 0-1.2 1.1-2.4 1.1-3.6 0z\" fill=\"#FEC50C\"/><path d=\"M10 5.5c1.2-1.1 2.4-1.1 3.6 0-1.2 1.1-2.4 1.1-3.6 0z\" fill=\"#FEC50C\"/></svg>" + '<b>KZ</b></button>' +
+                 '<button type="button" data-lang="ru">' + "<svg viewBox=\"0 0 16 11\" width=\"16\" height=\"11\" aria-hidden=\"true\"><rect width=\"16\" height=\"3.67\" fill=\"#fff\"/><rect y=\"3.67\" width=\"16\" height=\"3.67\" fill=\"#0039A6\"/><rect y=\"7.34\" width=\"16\" height=\"3.66\" fill=\"#D52B1E\"/></svg>" + '<b>RU</b></button>';
+  var bar = document.createElement('div');
+  bar.className = 'lng-wrap';
+  bar.appendChild(sw);
+  var hdBox = document.querySelector('header .hd-in') || document.querySelector('header .wrap') || document.querySelector('header');
+  if (hdBox) {
+    var tel = hdBox.querySelector('a[href^="tel:"], .hd-tel, .tel');
+    if (tel && tel.parentNode === hdBox) hdBox.insertBefore(bar, tel);
+    else hdBox.appendChild(bar);
+  } else {
+    document.body.insertBefore(bar, document.body.firstChild);
+  }
+  sw.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    setLang(b.getAttribute('data-lang'));
+  });
+
+  var lang = DEFAULT;
+  try { lang = localStorage.getItem(KEY) || DEFAULT; } catch (e) {}
+  setLang(lang);
+})();
+</script>
+</body>
+</html>
